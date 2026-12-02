@@ -17,6 +17,7 @@ alias codex='agent-env codex'
 alias cursor='agent-env cursor'
 alias cursor-agent='agent-env cursor-agent'
 alias pi='agent-env pi'
+alias agy='agent-env agy'
 
 if test (uname) = Darwin
     alias ls='ls --color'
