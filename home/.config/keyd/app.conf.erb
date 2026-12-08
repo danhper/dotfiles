@@ -1,20 +1,68 @@
 <% # erb -T 1 ~/.config/keyd/app.conf.erb > ~/.config/keyd/app.conf %>
-<% apps = ["google-chrome", "org-telegram-desktop", "slack", "clickup", "mailspring", "obsidian", "desktop", "com-anthropic-claude", "chatgpt", "discord"] %>
-<% apps.each do |app| %>
-[<%= app %>]
-control.f = right
-control.b = left
-control.p = up
-control.n = down
-control.a = home
-control.e = end
-control.h = backspace
-control.d = delete
-control.k = macro(S-end delete)
-control.s = C-f
-alt.f = C-right
-alt.b = C-left
-alt.d = C-delete
-alt.h = C-backspace
+<% apps = [
+  "google-chrome",
+  "org-telegram-desktop",
+  "slack",
+  "clickup",
+  "mailspring",
+  "obsidian",
+  "com-anthropic-claude",
+  "chatgpt",
+  "discord",
+  "antigravity",
+  "orca"
+] %>
+<%
+bindings = {
+  "control" => {
+    "f" => "right",
+    "b" => "left",
+    "p" => "up",
+    "n" => "down",
+    "a" => "home",
+    "e" => "end",
+    "h" => "backspace",
+    "d" => "delete",
+    "k" => "macro(S-end delete)",
+    "s" => "C-f"
+  },
+  "alt" => {
+    "f" => "C-right",
+    "b" => "C-left",
+    "d" => "C-delete",
+    "h" => "C-backspace"
+  }
+}
 
-<% end %>
+modifiers = {
+  "control" => "C",
+  "alt"     => "A",
+  "shift"   => "S",
+  "meta"    => "M",
+  "altgr"   => "G"
+}
+
+# These composite layers must exist in /etc/keyd/default.conf.
+# Keep control first in control+alt so both sets of bindings use the same layer.
+sections = apps.map do |app|
+  lines = ["[#{app}]"]
+
+  bindings.each do |layer, keys|
+    keys.each do |key, action|
+      lines << "#{layer}.#{key} = #{action}"
+    end
+  end
+
+  modifiers.keys.combination(2) do |first, second|
+    keys = bindings.fetch(first, {}).keys | bindings.fetch(second, {}).keys
+    prefix = "#{modifiers.fetch(first)}-#{modifiers.fetch(second)}"
+
+    keys.each do |key|
+      lines << "#{first}+#{second}.#{key} = #{prefix}-#{key}"
+    end
+  end
+
+  lines.join("\n") + "\n\n"
+end
+%>
+<%= sections.join %>
