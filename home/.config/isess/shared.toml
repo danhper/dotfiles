@@ -1,0 +1,42 @@
+# Settings shared by every computer. Each machine's config.toml includes this
+# file and overrides it where it needs to.
+
+[index]
+index_thinking = false
+index_tool_input = true
+index_tool_output = true
+max_message_bytes = -1
+max_tool_output_bytes = -1
+exclude_matching = ['(^|/)baum-agent-run-']
+
+# Sources without paths use the agent's default locations on each machine.
+[[index.sources]]
+agent = 'claude'
+name = 'work'
+
+[[index.sources]]
+agent = 'claude'
+name = 'personal'
+paths = ['~/.claude.personal']
+
+[[index.sources]]
+agent = 'codex'
+
+[[index.sources]]
+agent = 'cursor'
+
+[[index.sources]]
+agent = 'antigravity'
+
+[sync]
+backend = 'folder'
+folder_path = '~/Dropbox/misc/isess'
+compact_threshold = 25
+
+[sync.encryption]
+method = 'age'
+
+[daemon]
+debounce_seconds = 5
+sweep_interval_sec = 180
+sync_interval_sec = 180
