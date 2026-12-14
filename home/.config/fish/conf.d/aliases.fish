@@ -18,6 +18,7 @@ alias cursor='agent-env cursor'
 alias cursor-agent='agent-env cursor-agent'
 alias pi='agent-env pi'
 alias agy='agent-env agy'
+alias opencode='agent-env opencode'
 
 if test (uname) = Darwin
     alias ls='ls --color'

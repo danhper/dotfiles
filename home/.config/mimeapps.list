@@ -27,6 +27,8 @@ x-scheme-handler/linear=linear-linux-handler.desktop
 x-scheme-handler/linear-linux=linear-linux-handler.desktop
 x-scheme-handler/codex=chatgpt.desktop
 x-scheme-handler/antigravity=antigravity.desktop
+x-scheme-handler/grokbot=grok-bot.desktop
+x-scheme-handler/sand=grok-bot.desktop
 
 [Removed Associations]
 x-scheme-handler/https=firefox-developer-edition.desktop
