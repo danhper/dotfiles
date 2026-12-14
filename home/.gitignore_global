@@ -68,3 +68,7 @@ TAGS
 .serena/
 
 **/.claude/.cc-writes/
+
+# Agent worktrees
+.agents/worktrees/
+.claude/worktrees/

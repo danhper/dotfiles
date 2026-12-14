@@ -1,3 +1,12 @@
+@~/.agents/AGENTS.md
+
+# Claude Code worktrees
+
+Create the worktree with `git worktree add` under `.claude/worktrees/<name>`,
+so you choose the branch name, then enter it with the `EnterWorktree` tool and
+`path` (the absolute path when you are already inside another worktree)
+instead of `cd`. Don't call `EnterWorktree` with `name`.
+
 # Subagent model selection
 
 Every time you launch a subagent with the Agent tool (forks excepted), set the
