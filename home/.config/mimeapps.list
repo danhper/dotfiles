@@ -29,6 +29,7 @@ x-scheme-handler/codex=chatgpt.desktop
 x-scheme-handler/antigravity=antigravity.desktop
 x-scheme-handler/grokbot=grok-bot.desktop
 x-scheme-handler/sand=grok-bot.desktop
+x-scheme-handler/opencode=ai.opencode.desktop.desktop
 
 [Removed Associations]
 x-scheme-handler/https=firefox-developer-edition.desktop
@@ -38,3 +39,4 @@ x-scheme-handler/https=brave.desktop
 
 [Added Associations]
 x-scheme-handler/antigravity=antigravity.desktop;
+x-scheme-handler/opencode=ai.opencode.desktop.desktop;
